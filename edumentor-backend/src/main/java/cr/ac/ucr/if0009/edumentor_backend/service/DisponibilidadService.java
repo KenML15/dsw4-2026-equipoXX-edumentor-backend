@@ -16,7 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.DayOfWeek;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.TextStyle;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -200,8 +203,11 @@ public class DisponibilidadService {
                 tutorId, diaSemana, horaInicio, horaFin, excluirId
         );
         if (hayTraslape) {
+            String diaEnEspanol = diaSemana.getDisplayName(TextStyle.FULL, Locale.of("es", "CR"));
             throw new ReglaNegocioException(
-                    "El bloque de disponibilidad se traslapa con otro bloque activo del mismo tutor para el día " + diaSemana
+                    "DISPONIBILIDAD_TRASLAPE",
+                    "El bloque de disponibilidad se traslapa con otro bloque activo del mismo tutor para el día " + diaEnEspanol,
+                    Map.of("dia", diaSemana.name())
             );
         }
     }

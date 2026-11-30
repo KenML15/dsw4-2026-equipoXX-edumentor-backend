@@ -73,6 +73,10 @@ class DisponibilidadServiceTest {
         );
 
         assertTrue(ex.getMessage().toLowerCase().contains("traslapa"));
+        assertTrue(ex.getMessage().toLowerCase().contains("lunes"));
+        assertFalse(ex.getMessage().contains("MONDAY"));
+        assertEquals("DISPONIBILIDAD_TRASLAPE", ex.getCodigo());
+        assertEquals("MONDAY", ex.getParametros().get("dia"));
         verify(disponibilidadRepository, never()).save(any());
     }
 
